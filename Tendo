@@ -1,0 +1,93 @@
+# 1. Crée le dossier et initialise git
+mkdir tendora-shopify-theme
+cd tendora-shopify-theme
+git init
+git branch -M main
+
+# 2. Crée toute la structure de dossiers
+mkdir layout templates sections assets config
+
+# 3. Crée layout/theme.liquid
+cat > layout/theme.liquid << 'EOF'
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page_title }}</title>
+  {{ content_for_header }}
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+</head>
+<body>
+  <main id="MainContent" role="main">
+    {{ content_for_layout }}
+  </main>
+</body>
+</html>
+EOF
+
+# 4. Crée templates/index.json
+cat > templates/index.json << 'EOF'
+{
+  "sections": {
+    "tendora_landing": {
+      "type": "tendora-landing",
+      "settings": {}
+    }
+  },
+  "order": ["tendora_landing"]
+}
+EOF
+
+# 5. Crée templates/product.json
+cat > templates/product.json << 'EOF'
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}
+EOF
+
+# 6. Crée sections/main-product.liquid
+cat > sections/main-product.liquid << 'EOF'
+<section class="page-width">
+  <h1>{{ product.title }}</h1>
+  <div>{{ product.description }}</div>
+  {% form 'product', product %}
+    <button type="submit">Ajouter au panier</button>
+  {% endform %}
+</section>
+EOF
+
+# 7. Crée assets/base.css
+cat > assets/base.css << 'EOF'
+body { margin: 0; font-family: sans-serif; } 
+.page-width { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+EOF
+
+# 8. Crée config/settings_schema.json
+cat > config/settings_schema.json << 'EOF'
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Tendora Theme",
+    "theme_version": "1.0.0",
+    "theme_author": "Tendora"
+  }
+]
+EOF
+
+# 9. Crée sections/tendora-landing.liquid avec ton code
+cat > sections/tendora-landing.liquid << 'EOF'
+COLLE ICI LES 719 LIGNES DE TON CODE
+EOF
+
+# 10. Push sur Github
+git add .
+git commit -m "Ajout thème Shopify Tendora complet"
+git remote add origin https://github.com/TON-USER/tendora-shopify-theme.git
+git push -u origin main
